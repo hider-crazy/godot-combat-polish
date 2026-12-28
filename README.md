@@ -1,31 +1,45 @@
-# Godot Combat Polish
+# Godot 2D Developer Skill Pack
 
-A reusable Agent Skill for improving combat in Godot 4.x 2D games without losing existing gameplay or overwriting protected assets.
+Five reusable Agent Skills for developing and verifying Godot 4.x 2D games with Codex. The original Combat Polish skill remains compatible with its original installation path.
 
-**Status:** Initial experimental version. The workflow is ready to try, but has not been independently benchmarked or validated in a real project yet.
+**Status:** Experimental instruction workflows. File structure and instructions have been reviewed; these skills have not yet been validated across real projects or physical devices. They are not engine plugins, runtime code, or a substitute for playtesting.
 
-## What it does
+## Skills
 
-- Audits the current combat implementation before editing.
-- Defines distinct attack mechanics, readable hit feedback, and safe combo and class switching rules.
-- Checks gameplay, cooldowns, hit detection, regressions, and touch input.
-- Requires real runtime evidence when available and reports unverified behavior honestly.
+| Skill | Use it for |
+| --- | --- |
+| [godot-combat-polish](SKILL.md) | Combo feel, directional attacks, hit feedback, cooldowns, classes and combat regression checks |
+| [godot-touch-controls](skills/godot-touch-controls/SKILL.md) | Mobile HUD, multi-touch inputs, safe areas and keyboard/controller parity |
+| [godot-pixel-animation](skills/godot-pixel-animation/SKILL.md) | Sprite sheet alignment, pixel scale, animation transitions and protected artwork |
+| [godot-save-regression](skills/godot-save-regression/SKILL.md) | Checkpoints, save migrations, progression and reproducible regression tests |
+| [godot-coop-prototype](skills/godot-coop-prototype/SKILL.md) | Two-player room prototypes, host authority, state replication and local/remote test plans |
 
-## Installation
+## Install in Codex
 
-From the root of your Godot project, create the directory `.agents/skills/godot-combat-polish/` and place [SKILL.md](SKILL.md) inside it. Alternatively, clone this repository into that directory. Restart your Codex session if the skill does not appear immediately.
+Download or clone the repository outside your target project. From the root of your Godot project, create the desired subdirectories beneath .agents/skills/ and copy the corresponding SKILL.md into each one:
 
-Invoke `$godot-combat-polish` when starting a relevant task.
+~~~text
+.agents/skills/
+  godot-combat-polish/SKILL.md    (copy the repository root SKILL.md)
+  godot-touch-controls/SKILL.md  (copy from skills/godot-touch-controls/)
+  godot-pixel-animation/SKILL.md  (copy from skills/godot-pixel-animation/)
+  godot-save-regression/SKILL.md  (copy from skills/godot-save-regression/)
+  godot-coop-prototype/SKILL.md   (copy from skills/godot-coop-prototype/)
+~~~
 
-## Example request
+Install only the skills you need. Restart the Codex session if new skills do not appear. Invoke a skill using its name prefixed with $.
 
-> Use $godot-combat-polish to improve a three-hit sword combo. Make the final hit feel heavier, preserve existing hitboxes and movement, and verify the actual game behavior.
+## Example tasks
 
-The skill is an instruction workflow, not a Godot plugin or a replacement for playtesting. No game source code, dependencies, or API keys are included.
+- $godot-combat-polish: Improve a three-hit sword combo while preserving collisions and movement.
+- $godot-touch-controls: Fix a stuck movement button when two fingers lift in different orders; verify the target phone layout.
+- $godot-pixel-animation: Fix foot alignment and frame bleeding in a new sprite sheet without modifying original artwork.
+- $godot-save-regression: Verify a save schema migration using isolated fixtures; preserve existing player progress.
+- $godot-coop-prototype: Start an isolated two-player room and verify movement, attacks and enemy HP in two local instances before any remote deployment.
 
 ## Contributing
 
-Issues and pull requests with reproducible Godot examples, specific failures, or improved verification checks are welcome. Please avoid submitting private game assets or credentials.
+Issues and pull requests with reproducible examples, test outcomes or focused workflow improvements are welcome. Please avoid private game source/assets, real saves or credentials. Report the exact engine version, renderer and device; distinguish automated, local and physical-device tests. No dependencies or API keys are shipped.
 
 ## License
 
@@ -35,4 +49,4 @@ Issues and pull requests with reproducible Godot examples, specific failures, or
 
 ## 中文简介
 
-这是一个面向 Godot 4.x 2D 游戏开发的 Codex Skill，用于梳理战斗改动、优化连招与打击感、保护已有资源，并通过实机测试确认修改结果。初版尚未经独立项目验证，欢迎反馈。
+面向 Godot 4.x 2D 游戏的模块化 Codex Skill 集合：战斗手感、手机触屏、像素动画、存档与回归测试、双人联机原型。每个 Skill 都有独立的触发说明、实施步骤和验收要求，可按需安装。优先保护原有资源和存档，不假设项目结构，不以生成图代替实机证据。当前为实验版，尚未完成独立项目实测，欢迎提供真实使用反馈。
